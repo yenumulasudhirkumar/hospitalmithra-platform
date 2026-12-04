@@ -11,7 +11,7 @@ The team is small, the product is at an early stage, and the first month must pr
 
 ## Decision
 
-Implement HospitalMithra v2 as a Java 17 Spring Boot modular monolith.
+Implement HospitalMithra v2 as a Java 25 LTS Spring Boot modular monolith.
 
 The initial modules are:
 
