@@ -77,4 +77,14 @@ See `docs/` for architecture decisions and `SECURITY.md` for development securit
 
 ## Deployment rule
 
-Staging deployment will use an immutable Docker image built by GitHub Actions and pulled by the VPS. Do not build uncommitted source code directly on the VPS.
+Staging deployment uses an immutable Docker image built by GitHub Actions and pulled by the VPS. Do not build uncommitted source code directly on the VPS.
+
+GitHub Actions workflows:
+
+- `ci.yml` verifies the project with Java 25 and builds the Docker image.
+- `publish-image.yml` publishes commit-tagged images to GHCR after pushes to `main`.
+
+The VPS deployment files are under `ops/`. Copy `ops/staging.env.example` to
+`/opt/hospitalmithra-v2/staging.env` on the VPS and replace all placeholder
+secrets. The Compose project binds the API to localhost only and does not publish
+the MySQL port.
