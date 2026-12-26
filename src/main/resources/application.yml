@@ -20,7 +20,10 @@ spring:
 
   security:
     oidc-enabled: ${OIDC_ENABLED:false}
-    organization-claim: ${OIDC_ORGANIZATION_CLAIM:organization_id}
+    field-encryption:
+      enabled: ${FIELD_ENCRYPTION_ENABLED:false}
+      key-id: ${FIELD_ENCRYPTION_KEY_ID:}
+      key-base64: ${FIELD_ENCRYPTION_KEY_BASE64:}
     oauth2:
       resourceserver:
         jwt:

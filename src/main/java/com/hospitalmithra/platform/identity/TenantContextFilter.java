@@ -14,13 +14,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 public class TenantContextFilter extends OncePerRequestFilter {
 
-    private final String organizationClaim;
-
-    public TenantContextFilter(
-            @Value("${hospitalmithra.security.organization-claim:organization_id}") String organizationClaim) {
-        this.organizationClaim = organizationClaim;
-    }
-
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -30,13 +23,17 @@ public class TenantContextFilter extends OncePerRequestFilter {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             if (authentication instanceof JwtAuthenticationToken jwtAuthenticationToken) {
                 Jwt jwt = jwtAuthenticationToken.getToken();
-                String organizationId = jwt.getClaimAsString(organizationClaim);
-                if (organizationId == null || organizationId.isBlank()) {
+                String subjectId = jwt.getSubject();
+                String email = jwt.getClaimAsString("email");
+                Boolean emailVerified = jwt.getClaimAsBoolean("email_verified");
+                if (subjectId == null || subjectId.isBlank()
+                        || email == null || email.isBlank()
+                        || !Boolean.TRUE.equals(emailVerified)) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN,
-                            "Authenticated subject has no organization context");
+                            "Authenticated subject must have a stable identifier and verified email");
                     return;
                 }
-                TenantContext.setOrganizationId(organizationId);
+                TenantContext.setSubject(new AuthenticatedSubject(jwt.getIssuer().toString(), subjectId, email));
             }
             filterChain.doFilter(request, response);
         } finally {

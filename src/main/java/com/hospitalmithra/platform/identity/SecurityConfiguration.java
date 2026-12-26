@@ -14,10 +14,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfiguration {
 
     @Bean
-    TenantContextFilter tenantContextFilter(
-            org.springframework.core.env.Environment environment) {
-        return new TenantContextFilter(environment.getProperty(
-                "hospitalmithra.security.organization-claim", "organization_id"));
+    TenantContextFilter tenantContextFilter() {
+        return new TenantContextFilter();
     }
 
     @Bean

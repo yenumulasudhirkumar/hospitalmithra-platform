@@ -74,6 +74,8 @@ src/main/java/com/hospitalmithra/platform/
 ```
 
 See `docs/` for architecture decisions and `SECURITY.md` for development security rules.
+The authorization and membership design is documented in
+`docs/AUTHORIZATION_AND_MEMBERSHIP_DESIGN.md`.
 
 ## Deployment rule
 
