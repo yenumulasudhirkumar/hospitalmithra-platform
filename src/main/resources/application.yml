@@ -29,6 +29,15 @@ spring:
         jwt:
           issuer-uri: ${OIDC_ISSUER_URI:}
 
+hospitalmithra:
+  bootstrap:
+    admin:
+      enabled: ${HOSPITALMITHRA_BOOTSTRAP_ADMIN_ENABLED:false}
+      organization-id: ${HOSPITALMITHRA_BOOTSTRAP_ORGANIZATION_ID:}
+      issuer: ${HOSPITALMITHRA_BOOTSTRAP_ADMIN_ISSUER:}
+      subject-id: ${HOSPITALMITHRA_BOOTSTRAP_ADMIN_SUBJECT_ID:}
+      verified-email: ${HOSPITALMITHRA_BOOTSTRAP_ADMIN_EMAIL:}
+
 server:
   port: ${SERVER_PORT:8080}
 
