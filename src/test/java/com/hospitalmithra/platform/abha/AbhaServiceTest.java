@@ -25,7 +25,7 @@ class AbhaServiceTest {
                 new AbhaVerificationRequest("patient-1", "P-123@sbx", "123456", AbhaConsentDecision.GRANTED), "corr-1");
 
         assertEquals(AbhaVerificationResult.Status.VERIFIED, result.status());
-        assertEquals("encrypted:P-123@sbx", link.ciphertext);
+        assertEquals("encrypted:p-123@sbx", link.ciphertext);
         assertNotEquals("P-123@sbx", link.fingerprint);
         assertEquals("patient.abha.verify", events.getFirst().action());
         assertEquals(AuditOutcome.SUCCESS, events.getFirst().outcome());

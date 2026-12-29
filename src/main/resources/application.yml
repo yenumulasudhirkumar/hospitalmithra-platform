@@ -20,16 +20,17 @@ spring:
 
   security:
     oidc-enabled: ${OIDC_ENABLED:false}
-    field-encryption:
-      enabled: ${FIELD_ENCRYPTION_ENABLED:false}
-      key-id: ${FIELD_ENCRYPTION_KEY_ID:}
-      key-base64: ${FIELD_ENCRYPTION_KEY_BASE64:}
     oauth2:
       resourceserver:
         jwt:
           issuer-uri: ${OIDC_ISSUER_URI:}
 
 hospitalmithra:
+  security:
+    field-encryption:
+      enabled: ${FIELD_ENCRYPTION_ENABLED:false}
+      key-id: ${FIELD_ENCRYPTION_KEY_ID:}
+      key-base64: ${FIELD_ENCRYPTION_KEY_BASE64:}
   bootstrap:
     admin:
       enabled: ${HOSPITALMITHRA_BOOTSTRAP_ADMIN_ENABLED:false}

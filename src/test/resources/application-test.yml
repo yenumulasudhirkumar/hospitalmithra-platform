@@ -16,3 +16,10 @@ spring:
     database-platform: org.hibernate.dialect.H2Dialect
   flyway:
     enabled: false
+
+hospitalmithra:
+  security:
+    field-encryption:
+      enabled: true
+      key-id: test-key
+      key-base64: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
