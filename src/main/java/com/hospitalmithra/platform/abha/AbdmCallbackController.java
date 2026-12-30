@@ -1,6 +1,6 @@
 package com.hospitalmithra.platform.abha;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.hospitalmithra.platform.audit.AuditOutcome;
 import com.hospitalmithra.platform.audit.AuditService;
 import com.hospitalmithra.platform.shared.web.PlatformRequestContextHolder;
