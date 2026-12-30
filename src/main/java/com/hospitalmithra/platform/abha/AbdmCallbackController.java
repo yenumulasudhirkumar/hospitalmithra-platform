@@ -1,6 +1,5 @@
 package com.hospitalmithra.platform.abha;
 
-import tools.jackson.databind.JsonNode;
 import com.hospitalmithra.platform.audit.AuditOutcome;
 import com.hospitalmithra.platform.audit.AuditService;
 import com.hospitalmithra.platform.shared.web.PlatformRequestContextHolder;
@@ -18,18 +17,13 @@ public class AbdmCallbackController {
 
     @PostMapping("/callback")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public void receive(@RequestBody JsonNode body,
+    public void receive(@RequestBody String body,
                         @RequestHeader(value = "X-Request-ID", required = false) String requestId) {
-        String bodyRequestId = text(body, "requestId");
-        String event = text(body, "event");
+        String bodyRequestId = "unknown";
+        String event = "received";
         audit.record(null, "abdm-gateway", "abdm.callback.received", "abdm_callback",
                 firstNonBlank(requestId, bodyRequestId), PlatformRequestContextHolder.currentCorrelationId(),
                 AuditOutcome.SUCCESS, Map.of("event", event));
-    }
-
-    private static String text(JsonNode body, String field) {
-        JsonNode value = body == null ? null : body.get(field);
-        return value == null || !value.isValueNode() ? "unknown" : value.asText();
     }
 
     private static String firstNonBlank(String first, String second) {
