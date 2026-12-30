@@ -24,6 +24,7 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${OIDC_ISSUER_URI:}
+          audience: ${OIDC_AUDIENCE:}
 
 hospitalmithra:
   abdm:
