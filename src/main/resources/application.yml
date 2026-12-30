@@ -26,6 +26,12 @@ spring:
           issuer-uri: ${OIDC_ISSUER_URI:}
 
 hospitalmithra:
+  abdm:
+    gateway-url: ${ABDM_GATEWAY_URL:https://dev.abdm.gov.in/gateway}
+    session-path: ${ABDM_SESSION_PATH:/v0.5/sessions}
+    client-id: ${ABDM_CLIENT_ID:}
+    client-secret: ${ABDM_CLIENT_SECRET:}
+    callback-base-url: ${ABDM_CALLBACK_BASE_URL:}
   security:
     field-encryption:
       enabled: ${FIELD_ENCRYPTION_ENABLED:false}
